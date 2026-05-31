@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    // Robust patch for sandboxed iframes and extensions attempting to redefine window.fetch
+    try {
+      const originalFetch = window.fetch;
+      let customFetch = originalFetch;
+      Object.defineProperty(window, 'fetch', {
+        get() {
+          return customFetch;
+        },
+        set(val) {
+          customFetch = val;
+        },
+        configurable: true,
+        enumerable: true
+      });
+    } catch (e) {
+      console.warn("Could not redefine window.fetch wrapper:", e);
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Good Night, Honyauu! 🌙✨ Direct Gift Code</title>
+  
+  <!-- Beautiful Rounded & Handwriting fonts for a cute, premium appearance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    /* Styling Guide: Pastel colors and soft glowing layout with local variables */
+    :root {
+      --font-cute: 'Fredoka', sans-serif;
+      --font-signature: 'Great Vibes', cursive;
+      --bg-dark: #05030e;
+      --rose-light: #f43f5e;
+      --pink-soft: #f472b6;
+      --amber-gold: #fbbf24;
+      --slate-light: #f1f5f9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      font-family: var(--font-cute);
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(ellipse at top, rgba(22, 17, 56, 0.45) 0%, rgba(5, 3, 14, 0) 70%),
+        radial-gradient(ellipse at bottom, rgba(14, 11, 38, 0.35) 0%, rgba(5, 3, 14, 0) 80%);
+      color: var(--slate-light);
+      min-height: 100vh;
+      width: 105vw;
+      margin-left: -2.5vw; /* tiny visual safety margin */
+      overflow-x: hidden;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    /* Ambient drifting cloud graphics */
+    .nebula-1 {
+      position: fixed;
+      top: -20%;
+      left: -20%;
+      width: 60vw;
+      height: 60vh;
+      border-radius: 50%;
+      background: rgba(244, 63, 94, 0.08);
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+      animation: driftSlow 22s infinite ease-in-out;
+    }
+
+    .nebula-2 {
+      position: fixed;
+      bottom: -15%;
+      right: -15%;
+      width: 55vw;
+      height: 55vh;
+      border-radius: 50%;
+      background: rgba(147, 51, 234, 0.08);
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+      animation: driftSlowReverse 26s infinite ease-in-out;
+    }
+
+    @keyframes driftSlow {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(5vw, -4vh) scale(1.15); }
+    }
+
+    @keyframes driftSlowReverse {
+      0%, 100% { transform: translate(0, 0) scale(1.1); }
+      50% { transform: translate(-6vw, 5vh) scale(0.9); }
+    }
+
+    /* Custom high-performance canvas style */
+    #celestial-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+      mix-blend-mode: screen;
+    }
+
+    /* Primary Container layout mapping */
+    header {
+      position: relative;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 50;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      color: var(--pink-soft);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-shadow: 0 0 10px rgba(244, 63, 94, 0.25);
+    }
+
+    .music-pill {
+      background: rgba(15, 12, 38, 0.45);
+      border: 1px solid rgba(244, 63, 94, 0.25);
+      padding: 8px 18px;
+      border-radius: 100px;
+      font-weight: 500;
+      font-size: 0.8rem;
+      color: var(--slate-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+
+    .music-pill:hover {
+      border-color: var(--pink-soft);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(244, 63, 94, 0.2);
+    }
+
+    .music-pill.playing {
+      border-color: #10b981;
+      color: #34d399;
+    }
+
+    /* Main Container sections positioning */
+    main {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      position: relative;
+    }
+
+    /* Screen management transitions active classes */
+    .scene-view {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      transition: opacity 0.8s ease-in-out, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .scene-view.hidden {
+      opacity: 0;
+      transform: scale(0.93) translateY(30px);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    /* Standard First Page Styling */
+    .emoji-crest {
+      font-size: 4.5rem;
+      margin-bottom: 24px;
+      filter: drop-shadow(0 0 16px rgba(244, 63, 94, 0.4));
+      animation: cuteFloat 4s infinite ease-in-out;
+    }
+
+    @keyframes cuteFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #fff;
+      text-shadow: 0 0 20px rgba(244, 63, 94, 0.35);
+      text-align: center;
+    }
+
+    /* Custom glowing intro text adjustments */
+    .intro-subtext {
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 350;
+      color: #cbd5e1;
+      line-height: 1.7;
+      max-width: 580px;
+      margin-bottom: 45px;
+    }
+
+    .intro-subtext span {
+      display: block;
+    }
+
+    .intro-pink-sub {
+      color: var(--pink-soft);
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-top: 10px;
+    }
+
+    /* GIGANTIC Interactive Center Button */
+    .cta-button-outer {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .cta-button-glow {
+      position: absolute;
+      inset: -4px;
+      background: linear-gradient(135deg, var(--rose-light), var(--pink-soft), #6366f1);
+      border-radius: 100px;
+      filter: blur(12px);
+      opacity: 0.8;
+      animation: pulseGlow 1.8s infinite alternate;
+    }
+
+    .cta-button {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      padding: 24px 50px;
+      border-radius: 100px;
+      background: linear-gradient(135deg, #f43f5e, #ec4899, #6366f1);
+      border: none;
+      color: white;
+      font-family: var(--font-cute);
+      font-weight: 700;
+      font-size: 1.15rem;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      box-shadow: 0 8px 30px rgba(244,63,94,0.3);
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      min-width: 320px;
+    }
+
+    @media(min-width: 768px) {
+      .cta-button {
+        min-width: 440px;
+        font-size: 1.25rem;
+      }
+    }
+
+    .cta-button:hover {
+      transform: scale(1.04);
+      box-shadow: 0 12px 35px rgba(244,63,94,0.5);
+    }
+    
+    .cta-button:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes pulseGlow {
+      0% { transform: scale(0.98); filter: blur(8px); opacity: 0.65; }
+      100% { transform: scale(1.05); filter: blur(16px); opacity: 0.95; }
+    }
+
+    /* Second Page (Centered Wide Layout Card) */
+    .letter-card {
+      position: relative;
+      width: 100%;
+      max-width: 760px;
+      min-height: 480px;
+      border-radius: 28px;
+      background: rgba(15, 12, 38, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 16px 45px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* Floating speech bubbles generated inside letter card container */
+    .bubble-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      overflow: hidden;
+    }
+
+    .cute-speech-bubble {
+      position: absolute;
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.16) 0%, rgba(99, 102, 241, 0.16) 100%);
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      border-radius: 18px;
+      padding: 10px 18px;
+      color: #fce7f3;
+      font-size: 0.8rem;
+      font-weight: 500;
+      white-space: nowrap;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      pointer-events: none;
+      animation: bubbleUp 4.4s forwards ease-in-out;
+    }
+
+    @keyframes bubbleUp {
+      0% {
+        opacity: 0;
+        transform: scale(0.7) translateY(45px);
+      }
+      12% {
+        opacity: 1;
+        transform: scale(1) translateY(10px);
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0.85) translateY(-90px);
+      }
+    }
+
+    .card-glow-acc {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(244,63,94,0.15) 0%, rgba(0,0,0,0) 70%);
+      pointer-events: none;
+    }
+
+    /* Card header structure */
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      z-index: 10;
+    }
+
+    .header-tag {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(244, 114, 182, 0.85);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 500;
+    }
+
+    .header-symbol {
+      font-size: 2.2rem;
+      filter: drop-shadow(0 0 8px rgba(244,63,94,0.3));
+    }
+
+    /* Message content desk */
+    .card-content {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-bottom: 30px;
+      z-index: 10;
+    }
+
+    .card-title {
+      font-size: 1.5rem;
+      color: var(--amber-gold);
+      font-weight: 600;
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .card-message-box {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: rgba(241, 245, 249, 0.95);
+      min-height: 120px;
+      font-weight: 300;
+      letter-spacing: 0.3px;
+    }
+
+    .cursor-active {
+      display: inline-block;
+      width: 3px;
+      height: 1.1em;
+      background-color: var(--pink-soft);
+      margin-left: 4px;
+      animation: blinkCursor 0.9s infinite;
+      vertical-align: middle;
+    }
+
+    @keyframes blinkCursor {
+      0%, 100% { opacity: 0; }
+      50% { opacity: 1; }
+    }
+
+    /* Footer and Pagination layer within card */
+    .card-footer {
+      border-top: 1px solid rgba(244, 63, 94, 0.12);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      z-index: 10;
+    }
+
+    .sender-group p:nth-child(1) {
+      font-size: 0.75rem;
+      color: var(--pink-soft);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .sender-group p:nth-child(2) {
+      font-family: var(--font-signature);
+      font-size: 2.2rem;
+      color: var(--slate-light);
+      line-height: 1;
+      padding-left: 4px;
+    }
+
+    .pagination-deck {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-arrow {
+      background: rgba(15, 12, 38, 0.4);
+      border: 1px solid rgba(244, 63, 94, 0.2);
+      color: var(--slate-light);
+      padding: 12px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+
+    .nav-arrow:hover {
+      background: rgba(244, 63, 94, 0.18);
+      border-color: var(--pink-soft);
+      transform: scale(1.05);
+    }
+
+    .nav-arrow:active {
+      transform: scale(0.9);
+    }
+
+    .page-index {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--pink-soft);
+      min-width: 60px;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    /* Floating micro-notification Toast overlays */
+    #notif-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      background: rgba(15, 12, 38, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      padding: 12px 20px;
+      border-radius: 14px;
+      color: var(--slate-light);
+      font-size: 0.78rem;
+      pointer-events: none;
+      z-index: 1000;
+      transform: translateY(120px) scale(0.9);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.125);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+
+    #notif-toast.visible {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Interactive instruction helper header element */
+    .interaction-helper {
+      margin-top: 15px;
+      color: rgba(241, 245, 249, 0.5);
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .interaction-helper span {
+      animation: nudge 1.5s infinite alternate;
+    }
+
+    @keyframes nudge {
+      0% { transform: translateY(-1px); }
+      100% { transform: translateY(1px); }
+    }
+
+    /* Beautiful heart-warming signature style */
+    .app-signature {
+      position: relative;
+      margin: 0 auto 20px auto;
+      padding: 10px 24px;
+      z-index: 50;
+      text-align: center;
+      color: rgba(241, 245, 249, 0.75);
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      animation: fadeInSignature 1.5s ease-out;
+    }
+
+    .signature-line {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(15, 12, 38, 0.5);
+      border: 1px solid rgba(244, 114, 182, 0.2);
+      padding: 8px 20,px;
+      padding: 8px 22px;
+      border-radius: 100px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    .signature-name {
+      font-family: var(--font-signature);
+      font-size: 1.85rem;
+      color: var(--pink-soft);
+      text-shadow: 0 0 12px rgba(244, 114, 182, 0.45);
+      padding: 0 4px;
+      display: inline-block;
+      transform: rotate(-1deg);
+    }
+
+    .signature-recipient {
+      color: var(--amber-gold);
+      font-weight: 600;
+      text-shadow: 0 0 10px rgba(251, 191, 36, 0.35);
+    }
+
+    .signature-heart {
+      display: inline-block;
+      animation: beatHeart 1.4s infinite alternate cubic-bezier(0.25, 0.8, 0.25, 1);
+      margin-left: 2px;
+      filter: drop-shadow(0 0 5px rgba(244, 63, 94, 0.6));
+    }
+
+    @keyframes beatHeart {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.22) rotate(3deg); }
+    }
+
+    @keyframes fadeInSignature {
+      0% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient blur nebulas -->
+  <div class="nebula-1"></div>
+  <div class="nebula-2"></div>
+
+  <!-- Interactive 60fps starry sky canvas backdrop -->
+  <canvas id="celestial-canvas"></canvas>
+
+  <!-- Navigation top bar -->
+  <header>
+    <div class="logo">
+      Goodnight Honyauu! 🧸🎀🧋
+    </div>
+  </header>
+
+  <!-- Interactive Scene Frame Workspace -->
+  <main>
+    <!-- PAGE 1: Welcome Intro Dashboard Screen -->
+    <div id="intro-screen" class="scene-view">
+      <div class="emoji-crest">🧸🍓🧁🍼🎈</div>
+      
+      <h1>It's getting late... 🌙☁️💤</h1>
+      
+      <p class="intro-subtext">
+        <span>Hi Honyauu! 👋🌸🌷</span>
+        <span class="intro-pink-sub">Before you sleep, I have some sweet wishes for you! ✨🧸🍡 popcorn style! 🍿🐾</span>
+      </p>
+
+      <div class="cta-button-outer">
+        <div class="cta-button-glow"></div>
+        <button id="cta-action-btn" class="cta-button">
+          <span>🌟</span>
+          <span>Goodnight Honyauu! 🌙🎀</span>
+          <span>🧁</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- PAGE 2: Sliding Cinematic Friendship Wishes Desk Screen -->
+    <div id="letter-screen" class="scene-view hidden">
+      <div class="letter-card">
+        <!-- Floating overlay layer for automatic Encouraging Bubbles drift loops -->
+        <div id="bubble-container" class="bubble-layer"></div>
+
+        <div class="card-glow-acc"></div>
+
+        <!-- Layout Header Tagging -->
+        <div class="card-header">
+          <div class="header-tag">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span id="page-metadata">✦ Page 1 of 10 ✨</span>
+          </div>
+          <span id="page-symbol" class="header-symbol">🧸</span>
+        </div>
+
+        <!-- Real content viewport -->
+        <div class="card-content">
+          <h2 id="card-title-field" class="card-title">An Awesome Friend! 🧸🌟🍒✨</h2>
+          <div class="card-message-box">
+            <span id="card-typing-body"></span><span id="typing-cursor" class="cursor-active"></span>
+          </div>
+        </div>
+
+        <!-- Elegant Plucked signatures & arrows deck -->
+        <div class="card-footer">
+          <div class="sender-group">
+            <p>With warm and caring thoughts, 🌸🍰</p>
+            <p id="card-signature-field">Your lucky bestie, 🌸🐾🍭</p>
+          </div>
+
+          <div class="pagination-deck">
+            <button id="prev-btn" class="nav-arrow">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <span id="deck-counter-indicator" class="page-index">1 / 10</span>
+            <button id="next-btn" class="nav-arrow">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Elegant heart-warming footer signature from Ashkin to beautiful Honyauu -->
+  <footer class="app-signature">
+    <div class="signature-line">
+      <span>With endless warmth, from</span>
+      <span class="signature-name">Ashkin</span>
+      <span>to beautiful</span>
+      <span class="signature-recipient">Honyauu</span>
+      <span class="signature-heart">💖</span>
+    </div>
+  </footer>
+
+  <div id="notif-toast">✨ Star updated successfully.</div>
+
+  <script>
+    /************************************************************************
+     * 10 SPECIFIC CUTE ORTHODOX COZY FRIENDSHIP NOTES FOR HONYAUU
+     ************************************************************************/
+    const FRIENDSHIP_NOTES = [
+      {
+        id: 1,
+        title: "An Awesome Friend! 🧸🌟🍒✨",
+        message: "Honyauu, you are the absolute best! 🌸 No matter how hectic or long any day gets, thinking of your bright energy, silly jokes, and wonderful presence always brings a massive, happy smile to my face! 🐱🍓 You are a superstar! 🧁🎀🐾",
+        signature: "Your lucky bestie, 🌸🐾🍭",
+        symbol: "🧸"
+      },
+      {
+        id: 2,
+        title: "A Bright Spark of Joy ✨🪐🎀",
+        message: "Always remember how wonderful you are, Honyauu. 🌌 Your kindness, warmth, and fun-loving spirit make the world a much brighter, cozier place for everyone around you. Keep shining bright like a star! 🎀🫧🍯🎠",
+        signature: "Grateful to have you, ⭐🍡🍭",
+        symbol: "🎀"
+      },
+      {
+        id: 3,
+        title: "Sweet, Cozy Dreams 🧁💤🍓🧸",
+        message: "I hope you have the coziest, sweetest dreams tonight, Honyauu! 🧁 Wrap yourself in your softest blanket, snuggle up tight with your favorite plushies, let go of today's busy worries, and let the quiet night sky tuck you in for a peaceful rest. 🧸💤✨🍼",
+        signature: "Warmest night wishes, 🐾🌙🌻",
+        symbol: "🧁"
+      },
+      {
+        id: 4,
+        title: "Thank You for Shimmering! 🌸💖🎈",
+        message: "Thank you for being such an incredibly kind, supportive, and awesome friend. Having someone like you to talk to, share dreams with, and laugh with makes everything more magical and delightful! 🍩✨🍭🌈🐰",
+        signature: "So glad we're friends, 🌸💫🍡",
+        symbol: "🌸"
+      },
+      {
+        id: 5,
+        title: "Rest Up, Honyauu! 🌙✨🍡🌾",
+        message: "Goodnight, Honyauu! Sleep peacefully, have wonderful thoughts, and wake up super refreshed to take on a brand new day tomorrow with your brilliant smile! 🧸🍡 popcorn style! 🍿🐾",
+        signature: "Sleep tight, 🐱💤🎀",
+        symbol: "🐱"
+      },
+      {
+        id: 6,
+        title: "Sparkly Days Ahead! 🌈🎈🍰💫",
+        message: "Tomorrow is another gorgeous day to explore, laugh, and eat yummy treats! 🥞 I wish you wonderful mornings filled with cute surprises, cozy bubble teas, and maximum fun! You deserve all the sweetness in the world! 🧋🍭🧁💫",
+        signature: "Cheers to tomorrow, 🍯🌈🍒",
+        symbol: "🌈"
+      },
+      {
+        id: 7,
+        title: "You're a Shining Star! ⭐🪐🐾☁️",
+        message: "Whenever you feel tired, look up at the fluffy clouds and shiny stars! ☁️ They are all cheering for you because your pure heart makes the world so happy and friendly! Keep being your cute, lovely self! 🦄🔮🎀🌷",
+        signature: "Unicorn power, 🦄⭐🩰",
+        symbol: "⭐"
+      },
+      {
+        id: 8,
+        title: "Panda Snuggles & Cocoa 🐼☕🍫🍨",
+        message: "Sending you a giant, warm, fluffy virtual panda hug! 🐼 May your night be as soft as marshmallow clouds, as cozy as warm vanilla, and as joyful as cute baby kittens playing in a garden of pink roses! 🐾🍿🧁🌸",
+        signature: "Fluffy panda hugs, 🐼🍡💓",
+        symbol: "🐼"
+      },
+      {
+        id: 9,
+        title: "Cute Little Reminders 🍍🍨🍰🍀",
+        message: "Don't forget to take deep breaths, drink some sweet tea, relax your shoulders, and remember that you've done such a wonderful job today! I am so super-duper proud to be your bestie! 🥰🐰🌸🍭",
+        signature: "My favorite human, 🐰🍡🍼",
+        symbol: "🐰"
+      },
+      {
+        id: 10,
+        title: "Dreamland Adventure 🚀🎠🎠✨",
+        message: "Tonight, may you fly with friendly starry dragons and ride on pastel carousels in your dreams! 🎠 Sleep tight, snuggle your favorite pillows, and see you in the sunny tomorrow! Sweet dreams, Honyauu! 🧸💤🐾✨🍨",
+        signature: "To the moon and back, 💫🎀💖",
+        symbol: "🎠"
+      }
+    ];
+
+    const ENCOURAGING_PHRASES = [
+      "You're doing great! 🌟",
+      "Keep smiling! ⭐",
+      "Sleep well, Honyauu! 🧸",
+      "You are super awesome! 🍦",
+      "Sweetest dreams! 🧁",
+      "Tomorrow is a fresh start! 🌸",
+      "You shine so bright! 💫",
+      "Have a cozy sleep! 🎀",
+      "Smile, Honyauu! 🐾",
+      "You did amazing today! 🐣",
+      "Snuggle tight! 🍡",
+      "You have a heart of gold! 🍯",
+      "You are so special! 🐰",
+      "Panda hug incoming! 🐼",
+      "Believe in yourself! 🌈",
+      "You make people happy! 🍒"
+    ];
+
+    /************************************************************************
+     * 10 PRE-POPULATED CUTE FLOATING DREAMING STAR COORDINATES IN THE SKY
+     ************************************************************************/
+    const CUTE_DREAM_STARS = [
+      { text: "Hope you have peaceful dreams, Honyauu! 🧸✨", x: 12, y: 15, size: 12 },
+      { text: "May tomorrow be incredibly fun and bright! 🍓🧁", x: 80, y: 18, size: 10 },
+      { text: "Honyauu, you're a super friend! 🌸🍡", x: 35, y: 24, size: 11 },
+      { text: "Sending soft panda snuggles! 🐼💖", x: 64, y: 12, size: 13 },
+      { text: "May your sleep be peaceful & warm! 🎀🛌", x: 48, y: 14, size: 12 },
+      { text: "Tomorrow holds wonderful surprises! ⭐🍒", x: 22, y: 32, size: 10 },
+      { text: "So proud of all of your hard work! 🦄🍭", x: 74, y: 34, size: 12 },
+      { text: "Smile always, cute bestie! 🐾🍿", x: 40, y: 38, size: 11 },
+      { text: "You make the universe brighter! 🌟🪐", x: 88, y: 32, size: 13 },
+      { text: "Sleep tight, sweet marshmallow! 🍥💤", x: 10, y: 28, size: 11 }
+    ];
+
+    /************************************************************************
+     * AUDIO CONTROLLER: WEB AUDIO PROCEDURAL CELESTIAL MUSIC BOX SYNTH
+     ************************************************************************/
+    class MusicBoxEngine {
+      constructor() {
+        this.ctx = null;
+        this.gainNode = null;
+        this.delayNode = null;
+        this.delayGain = null;
+        this.isPlaying = false;
+        this.timeoutId = null;
+        this.melodyIndex = 0;
+
+        // Sweet dreaming chord progression: Cmaj9 - Am9 - Fmaj7 - G11/C represented in Hz
+        this.chords = [
+          [130.81, 196.00, 246.94, 293.66, 329.63, 392.00], // Cmaj9
+          [110.00, 165.00, 220.00, 261.63, 329.63, 440.00], // Am9
+          [87.31, 130.81, 174.61, 218.27, 261.63, 349.23],  // Fmaj7
+          [98.00, 146.83, 196.00, 246.94, 293.66, 392.00]   // G11
+        ];
+
+        // Cute high-register music-box plucking melodies
+        this.melody = [
+          329.63, 392.00, 440.00, 523.25, 493.88, 392.00, 329.63, 293.66,
+          329.63, 392.00, 440.00, 523.25, 587.33, 493.88, 523.25, 0,
+          523.25, 587.33, 659.25, 783.99, 698.46, 587.33, 523.25, 440.00,
+          392.00, 329.63, 293.66, 349.23, 329.63, 261.63, 293.66, 0
+        ];
+      }
+
+      async start() {
+        try {
+          if (!this.ctx) {
+            this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+          if (this.ctx.state === 'suspended') {
+            await this.ctx.resume();
+          }
+
+          if (this.ctx.state === 'running' && !this.isPlaying) {
+            this.gainNode = this.ctx.createGain();
+            this.gainNode.gain.setValueAtTime(0.18, this.ctx.currentTime); // Perfect warm, low background volume
+
+            this.delayNode = this.ctx.createDelay(1.0);
+            this.delayNode.delayTime.setValueAtTime(0.45, this.ctx.currentTime); // 450ms feedback echo
+
+            this.delayGain = this.ctx.createGain();
+            this.delayGain.gain.setValueAtTime(0.38, this.ctx.currentTime); // feedback amount
+
+            // Connections
+            this.gainNode.connect(this.ctx.destination);
+            this.gainNode.connect(this.delayNode);
+            this.delayNode.connect(this.delayGain);
+            this.delayGain.connect(this.delayNode);
+            this.delayGain.connect(this.ctx.destination);
+
+            this.isPlaying = true;
+            this.melodyIndex = 0;
+            this.loopNotes();
+          }
+        } catch (err) {
+          console.warn("Could not load Web Audio API. Autoplay restrictions active.", err);
+        }
+      }
+
+      stop() {
+        if (this.timeoutId) {
+          clearTimeout(this.timeoutId);
+          this.timeoutId = null;
+        }
+        this.isPlaying = false;
+        if (this.gainNode && this.ctx) {
+          this.gainNode.gain.setTargetAtTime(0, this.ctx.currentTime, 0.15);
+        }
+      }
+
+      toggle() {
+        if (this.isPlaying) {
+          this.stop();
+          return false;
+        } else {
+          this.start();
+          return true;
+        }
+      }
+
+      playPing(freq, duration, factor = 1.0) {
+        if (!this.ctx || !this.gainNode || freq <= 0) return;
+
+        const osc = this.ctx.createOscillator();
+        const nodeGain = this.ctx.createGain();
+
+        // Music Box uses high-fidelity sine base with soft triangle harmonics
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+
+        nodeGain.gain.setValueAtTime(0, this.ctx.currentTime);
+        nodeGain.gain.linearRampToValueAtTime(0.14 * factor, this.ctx.currentTime + 0.012);
+        nodeGain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + duration);
+
+        // Low vibrato for analog magic cozy feeling
+        const vibrato = this.ctx.createOscillator();
+        const vibratoGain = this.ctx.createGain();
+        vibrato.frequency.setValueAtTime(4.2, this.ctx.currentTime); // 4.2Hz vibration
+        vibratoGain.gain.setValueAtTime(freq * 0.007, this.ctx.currentTime);
+        
+        vibrato.connect(vibratoGain);
+        vibratoGain.connect(osc.frequency);
+
+        osc.connect(nodeGain);
+        nodeGain.connect(this.gainNode);
+
+        vibrato.start();
+        osc.start();
+
+        vibrato.stop(this.ctx.currentTime + duration);
+        osc.stop(this.ctx.currentTime + duration);
+      }
+
+      loopNotes = () => {
+        if (!this.isPlaying || !this.ctx) return;
+
+        const chordIndex = Math.floor(this.melodyIndex / 8) % this.chords.length;
+        const step = this.melodyIndex % 8;
+        const chord = this.chords[chordIndex];
+
+        // Slower tempo: Every beat play dynamic bass plucks
+        if (step === 0) {
+          this.playPing(chord[0], 2.2, 1.4);
+        } else if (step === 2) {
+          this.playPing(chord[1], 1.8, 1.0);
+        } else if (step === 4) {
+          this.playPing(chord[2], 1.5, 0.9);
+        } else if (step === 6) {
+          this.playPing(chord[3], 1.2, 0.9);
+        }
+
+        // Higher twinkling lullaby chimes
+        const melNote = this.melody[this.melodyIndex % this.melody.length];
+        if (melNote > 0 && Math.random() > 0.15) {
+          this.playPing(melNote, 2.0, 1.15);
+        }
+
+        // Starburst twinkle chimes random dust
+        if (Math.random() > 0.72) {
+          this.playPing(chord[4] * 2, 0.9, 0.45);
+        }
+
+        this.melodyIndex++;
+        this.timeoutId = setTimeout(this.loopNotes, 420); // soft tempo speed 420ms
+      };
+    }
+
+    const musicBox = new MusicBoxEngine();
+
+    /************************************************************************
+     * 60FPS BACKGROUND SYSTEM: STARS, EMITTING CUSTOM SHAPES, INTERACTIVITY
+     ************************************************************************/
+    const canvas = document.getElementById("celestial-canvas");
+    const ctx = canvas.getContext("2d");
+
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    window.addEventListener("resize", () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    class Twinklestarlight {
+      constructor() {
+        this.reset();
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+      }
+      reset() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.size = Math.random() * 1.6 + 0.3;
+        this.opacity = Math.random() * 0.7 + 0.3;
+        this.twinkleSpeed = Math.random() * 0.015 + 0.005;
+        this.phase = Math.random() * Math.PI * 2;
+        
+        const roll = Math.random();
+        if (roll > 0.88) {
+          this.color = "rgba(244, 114, 182, "; // cute pink/rose
+        } else if (roll > 0.75) {
+          this.color = "rgba(147, 51, 234, "; // violet
+        } else if (roll > 0.62) {
+          this.color = "rgba(251, 191, 36, "; // soft amber gold
+        } else {
+          this.color = "rgba(255, 255, 255, "; // starlight white
+        }
+      }
+      update() {
+        this.phase += this.twinkleSpeed;
+        this.opacity = 0.25 + Math.abs(Math.sin(this.phase)) * 0.75;
+      }
+      draw() {
+        ctx.shadowBlur = this.size > 1.2 ? 6 : 0;
+        ctx.shadowColor = "rgba(255,255,255,0.7)";
+        ctx.fillStyle = `${this.color}${this.opacity})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+
+    class ShootingStar {
+      constructor() {
+        this.isActive = false;
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * width * 0.8;
+        this.y = Math.random() * height * 0.3;
+        this.length = Math.random() * 80 + 35;
+        this.speed = Math.random() * 8 + 5;
+        this.angle = Math.PI / 6 + (Math.random() * Math.PI) / 12; // 30-45 deg angled downward
+        this.opacity = 0;
+        this.isActive = false;
+      }
+      update() {
+        if (!this.isActive) {
+          if (Math.random() < 0.0006) {
+            this.isActive = true;
+            this.opacity = 1.0;
+          }
+          return;
+        }
+        this.x += Math.cos(this.angle) * this.speed;
+        this.y += Math.sin(this.angle) * this.speed;
+        this.opacity -= 0.015;
+        if (this.x > width || this.y > height || this.opacity <= 0) {
+          this.reset();
+        }
+      }
+      draw() {
+        if (!this.isActive) return;
+        ctx.save();
+        ctx.strokeStyle = `rgba(253, 224, 71, ${this.opacity})`;
+        ctx.lineWidth = 1.5;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = "rgba(253, 224, 71, 0.4)";
+        ctx.beginPath();
+        ctx.moveTo(this.x, this.y);
+        ctx.lineTo(
+          this.x - Math.cos(this.angle) * this.length,
+          this.y - Math.sin(this.angle) * this.length
+        );
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    class FloatingHeart {
+      constructor() {
+        this.reset();
+        this.y = Math.random() * height; // distribute initial
+      }
+      reset() {
+        this.x = Math.random() * width;
+        this.y = height + 30;
+        this.size = Math.random() * 10 + 6;
+        this.speedY = Math.random() * 0.5 + 0.18;
+        this.opacity = Math.random() * 0.45 + 0.15;
+        this.phrase = Math.random() * Math.PI * 2;
+        this.swayRate = Math.random() * 0.01 + 0.004;
+        this.swayWidth = Math.random() * 1.4 + 0.4;
+        
+        const colors = [
+          "rgba(244, 63, 94, ",  // rose soft
+          "rgba(244, 114, 182, ", // pink soft
+          "rgba(192, 132, 252, ", // cute purple
+          "rgba(251, 113, 133, "  // strawberry glow
+        ];
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+      }
+      update() {
+        this.y -= this.speedY;
+        this.phrase += this.swayRate;
+        this.x += Math.sin(this.phrase) * this.swayWidth * 0.5;
+
+        // gentle fading near crown
+        if (this.y < height * 0.15) {
+          this.opacity -= 0.002;
+        }
+        if (this.y < -30 || this.opacity <= 0) {
+          this.reset();
+        }
+      }
+      draw() {
+        ctx.save();
+        ctx.fillStyle = `${this.color}${this.opacity})`;
+        ctx.shadowBlur = 6;
+        ctx.shadowColor = "rgba(244, 114, 182, 0.4)";
+        ctx.beginPath();
+
+        const x = this.x;
+        const y = this.y;
+        const s = this.size / 2;
+
+        ctx.moveTo(x, y + s / 4);
+        ctx.bezierCurveTo(x, y - s / 2, x - s, y - s / 2, x - s, y + s / 4);
+        ctx.bezierCurveTo(x - s, y + s, x, y + s * 1.5, x, y + s * 1.8);
+        ctx.bezierCurveTo(x, y + s * 1.5, x + s, y + s, x + s, y + s / 4);
+        ctx.bezierCurveTo(x + s, y - s / 2, x, y - s / 2, x, y + s / 4);
+
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    class StarburstParticle {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        const speed = Math.random() * 2.8 + 0.8;
+        const angle = Math.random() * Math.PI * 2;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.size = Math.random() * 5 + 35 / 10;
+        this.opacity = 1.0;
+        this.isCuteStar = Math.random() > 0.45;
+
+        const colors = [
+          "rgba(244, 114, 182, ", // soft cute pink
+          "rgba(251, 191, 36, ",  // spark gold
+          "rgba(147, 51, 234, ",  // magical violet
+          "rgba(255, 255, 255, "  // white dust
+        ];
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += 0.015; // light gravity falling
+        this.opacity -= 0.015;
+      }
+      draw() {
+        if (this.opacity <= 0) return;
+        ctx.save();
+        ctx.fillStyle = `${this.color}${this.opacity})`;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = "rgba(244, 114, 182, 0.5)";
+        
+        ctx.beginPath();
+        if (this.isCuteStar) {
+          // cute spark circle node
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        } else {
+          // draw tiny vector heart dust item
+          const x = this.x;
+          const y = this.y;
+          const s = this.size * 2 / 2;
+          ctx.moveTo(x, y + s / 4);
+          ctx.bezierCurveTo(x, y - s / 2, x - s, y - s / 2, x - s, y + s / 4);
+          ctx.bezierCurveTo(x - s, y + s, x, y + s * 1.5, x, y + s * 1.8);
+          ctx.bezierCurveTo(x, y + s * 1.5, x + s, y + s, x + s, y + s / 4);
+          ctx.bezierCurveTo(x + s, y - s / 2, x, y - s / 2, x, y + s / 4);
+          ctx.closePath();
+        }
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    // Instantiation loops
+    const totalStars = 200;
+    const totalHearts = 15;
+    const totalShooters = 3;
+
+    const starsPool = [];
+    const heartsPool = [];
+    const shootersPool = [];
+    const customBursts = [];
+
+    for (let i = 0; i < totalStars; i++) starsPool.push(new Twinklestarlight());
+    for (let i = 0; i < totalHearts; i++) heartsPool.push(new FloatingHeart());
+    for (let i = 0; i < totalShooters; i++) shootersPool.push(new ShootingStar());
+
+    // Mouse interactions: click triggers starburst spark trail
+    window.addEventListener("click", (e) => {
+      // Spawn chime sound
+      if (musicBox.isPlaying) {
+        musicBox.playPing(1100 + Math.random() * 600, 1.2, 0.4);
+      }
+      // Create bursts
+      for (let i = 0; i < 18; i++) {
+        customBursts.push(new StarburstParticle(e.clientX, e.clientY));
+      }
+    });
+
+    // Cursor stardust hover tail tracking
+    let prevMouseX = 0;
+    let prevMouseY = 0;
+    window.addEventListener("mousemove", (e) => {
+      const dist = Math.hypot(e.clientX - prevMouseX, e.clientY - prevMouseY);
+      if (dist > 20) {
+        for (let i = 0; i < 2; i++) {
+          const tailPart = new StarburstParticle(e.clientX, e.clientY);
+          tailPart.vx *= 0.35;
+          tailPart.vy *= 0.35;
+          tailPart.opacity = 0.55;
+          customBursts.push(tailPart);
+        }
+        prevMouseX = e.clientX;
+        prevMouseY = e.clientY;
+      }
+    });
+
+    // 60fps main render cycle
+    function drawFrame() {
+      ctx.fillStyle = "rgba(10, 7, 29, 0.22)"; // slow canvas clean with alpha trail
+      ctx.fillRect(0, 0, width, height);
+
+      // Render backing nebulae gradient logic
+      const radGrd = ctx.createRadialGradient(width / 2, height / 2, 5, width / 2, height / 2, width * 0.85);
+      radGrd.addColorStop(0, "rgba(22, 17, 56, 0.16)");
+      radGrd.addColorStop(0.5, "rgba(14, 11, 38, 0.08)");
+      radGrd.addColorStop(1, "rgba(5, 3, 14, 0)");
+      ctx.fillStyle = radGrd;
+      ctx.fillRect(0, 0, width, height);
+
+      // Stars Update
+      for (let star of starsPool) {
+        star.update();
+        star.draw();
+      }
+
+      // Shooting stars Update
+      for (let s of shootersPool) {
+        s.update();
+        s.draw();
+      }
+
+      // Hearts Update
+      for (let heart of heartsPool) {
+        heart.update();
+        heart.draw();
+      }
+
+      // Interactive Click tracking
+      for (let i = customBursts.length - 1; i >= 0; i--) {
+        const pt = customBursts[i];
+        pt.update();
+        pt.draw();
+        if (pt.opacity <= 0) {
+          customBursts.splice(i, 1);
+        }
+      }
+
+      requestAnimationFrame(drawFrame);
+    }
+    drawFrame();
+
+    /************************************************************************
+     * INTERACTIVE CONTROLLER: PAGINATION, TYPEWRITER, SCENE TRANSITION
+     ************************************************************************/
+    const introScreen = document.getElementById("intro-screen");
+    const letterScreen = document.getElementById("letter-screen");
+    const ctaActionBtn = document.getElementById("cta-action-btn");
+    const notifToast = document.getElementById("notif-toast");
+
+    // Warm Friendship Page fields
+    const pageMetadata = document.getElementById("page-metadata");
+    const pageSymbol = document.getElementById("page-symbol");
+    const cardTitleField = document.getElementById("card-title-field");
+    const cardTypingBody = document.getElementById("card-typing-body");
+    const cardSignatureField = document.getElementById("card-signature-field");
+    const deckCounterIndicator = document.getElementById("deck-counter-indicator");
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const bubbleContainer = document.getElementById("bubble-container");
+
+    let currentNoteIndex = 0;
+    let isTypingNow = false;
+    let typingTimerId = null;
+
+    // Toast Notification helper
+    function pushToast(message) {
+      notifToast.innerText = message;
+      notifToast.classList.add("visible");
+      setTimeout(() => {
+        notifToast.classList.remove("visible");
+      }, 3000);
+    }
+
+    function updateMusicUI(isPlaying) {
+      if (isPlaying) {
+        pushToast("🎵 Ambient Lullaby is now playing...");
+      }
+    }
+
+    // Automatic & Micro-Gesture Audio Autoplay Engine
+    async function initAutoplayMusic() {
+      await musicBox.start();
+      if (musicBox.isPlaying && musicBox.ctx && musicBox.ctx.state === 'running') {
+        updateMusicUI(true);
+        cleanAutoplayHandlers();
+      }
+    }
+
+    function cleanAutoplayHandlers() {
+      document.removeEventListener("click", initAutoplayMusic);
+      document.removeEventListener("touchstart", initAutoplayMusic);
+      document.removeEventListener("keydown", initAutoplayMusic);
+      window.removeEventListener("scroll", initAutoplayMusic);
+      window.removeEventListener("mousemove", initAutoplayOnceOnMouseMove);
+    }
+
+    let checkedMouseMove = false;
+    function initAutoplayOnceOnMouseMove() {
+      if (!checkedMouseMove) {
+        checkedMouseMove = true;
+        initAutoplayMusic();
+      }
+    }
+
+    // Attempt immediately when document structures are ready
+    window.addEventListener("DOMContentLoaded", () => {
+      initAutoplayMusic();
+    });
+
+    // Fallbacks to activate sound gracefully on any earliest user mouse wiggle, touch or click
+    document.addEventListener("click", initAutoplayMusic);
+    document.addEventListener("touchstart", initAutoplayMusic);
+    document.addEventListener("keydown", initAutoplayMusic);
+    window.addEventListener("scroll", initAutoplayMusic);
+    window.addEventListener("mousemove", initAutoplayOnceOnMouseMove);
+
+    // Entering second page workspace
+    ctaActionBtn.addEventListener("click", async () => {
+      // Start ambient procedurals or wake up the audio context if still suspended
+      await musicBox.start();
+      updateMusicUI(true);
+
+      // Slide and transparent fadeintro
+      introScreen.classList.add("hidden");
+      letterScreen.classList.remove("hidden");
+
+      // Load first page layout
+      renderNoteWorkspace(0);
+      pushToast("🌸 Welcome Honyauu! Hover or tap elements!");
+    });
+
+    // Core Typewriter drawing logic
+    function renderNoteWorkspace(index) {
+      if (typingTimerId) {
+        clearInterval(typingTimerId);
+        typingTimerId = null;
+      }
+
+      currentNoteIndex = index;
+      const noteData = FRIENDSHIP_NOTES[index];
+
+      // Update basic fields
+      pageMetadata.innerText = `✦ Note ${noteData.id} of ${FRIENDSHIP_NOTES.length} ✨`;
+      pageSymbol.innerText = noteData.symbol;
+      cardTitleField.innerText = noteData.title;
+      cardSignatureField.innerText = noteData.signature;
+      deckCounterIndicator.innerText = `${noteData.id} / ${FRIENDSHIP_NOTES.length}`;
+
+      // Start text typewriter
+      cardTypingBody.innerHTML = "";
+      let letterPointer = 0;
+      isTypingNow = true;
+
+      typingTimerId = setInterval(() => {
+        if (letterPointer < noteData.message.length) {
+          cardTypingBody.innerHTML += noteData.message[letterPointer];
+          letterPointer++;
+        } else {
+          clearInterval(typingTimerId);
+          typingTimerId = null;
+          isTypingNow = false;
+        }
+      }, 25); // fast cute typewriter pace
+    }
+
+    // Pagination handlers
+    prevBtn.addEventListener("click", () => {
+      let index = currentNoteIndex - 1;
+      if (index < 0) index = FRIENDSHIP_NOTES.length - 1;
+      renderNoteWorkspace(index);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      let index = (currentNoteIndex + 1) % FRIENDSHIP_NOTES.length;
+      renderNoteWorkspace(index);
+    });
+
+    /************************************************************************
+     * PERIODICAL SPARKLE ENCOURAGING DIALOGUE BUBBLES
+     ************************************************************************/
+    setInterval(() => {
+      const state = !letterScreen.classList.contains("hidden");
+      if (!state) return;
+
+      const phrase = ENCOURAGING_PHRASES[Math.floor(Math.random() * ENCOURAGING_PHRASES.length)];
+      const bubble = document.createElement("div");
+      bubble.classList.add("cute-speech-bubble");
+      bubble.innerHTML = `💭🎀 <span>${phrase}</span>`;
+
+      // random coords within cards bounding lines
+      bubble.style.left = `${10 + Math.random() * 60}%`;
+      bubble.style.bottom = `${5 + Math.random() * 15}%`;
+      bubble.style.transform = `scale(${0.85 + Math.random() * 0.25})`;
+
+      bubbleContainer.appendChild(bubble);
+
+      // clean bubbles
+      setTimeout(() => {
+        bubble.remove();
+      }, 4400);
+
+    }, 3200); // launch an encouragement bubble every 3.2 seconds
+  </script>
+</body>
+</html>
